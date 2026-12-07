@@ -1,29 +1,53 @@
-# Auriya System — static website
+# Auriya System — Public Website (GitHub Pages)
 
-A responsive Auriya System landing page inspired by the section structure of the supplied HNX Project reference. The visual design is original and uses real browser glass rendering primitives: translucent surfaces, `backdrop-filter` blur/saturation, layered light reflections, subtle borders, and restrained highlights.
+Folder ini adalah **website publik**. Isinya memang dapat dilihat pengunjung; jangan masukkan token, password, atau file owner panel di sini.
 
-## Included
+## Deploy ke GitHub Pages
 
-- `index.html` — page structure and content
-- `styles.css` — responsive styling and glass surfaces
-- `app.js` — navigation, feature tabs, FAQ, and public configuration rendering
-- `config.js` — public site configuration
-- `favicon.svg` — brand icon
+1. Buat repository **public**, misalnya `auriya-site`.
+2. Upload isi folder `PUBLIC-SITE` ini ke root repository (jangan upload folder pembungkus `PUBLIC-SITE`).
+3. Buka **Settings → Pages**.
+4. Pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu Save.
+5. Commit perubahan untuk memicu publikasi.
 
-## No-backend behavior
+Pada GitHub Free, Pages untuk akun personal/organisasi memerlukan repository public. File dan halaman yang dipublikasikan memang dapat diakses publik.
 
-The site has no custom server, database, account system, analytics, or API dependency. It is a static frontend and can be deployed to any static hosting service. A hosting provider still serves the files over HTTP/HTTPS; “no server” here means no application backend is required.
+## Aktifkan terminal traktir global
 
-There is no visitor-facing Settings panel or browser-local settings. The website reads its public content and **Get it application** destination directly from `config.js`. To update the site, edit that file as the owner and upload/redeploy the updated folder.
+Terminal menggunakan **Giscus + GitHub Discussions**, bukan localStorage dan bukan database/VPS.
 
-## Add an application download URL
+1. Pastikan repository komunitas yang dipakai bersifat **public**.
+2. Aktifkan **Settings → General → Features → Discussions**.
+3. Install/izinkan aplikasi Giscus dari <https://github.com/apps/giscus> pada repository tersebut.
+4. Buka <https://giscus.app>, pilih repository publik dan category diskusi (misalnya `General`).
+5. Salin nilai `data-repo-id` dan `data-category-id` yang ditampilkan Giscus.
+6. Edit `config.js`:
+   - `communityRepo`: `OWNER/auriya-site` (atau repository komunitas publik pilihanmu)
+   - `communityRepoId`: isi dengan `data-repo-id` asli
+   - `communityCategory`: nama category yang dipilih
+   - `communityCategoryId`: isi dengan `data-category-id` asli
+7. Commit `config.js`.
 
-Use a direct HTTPS APK URL or an official app-store listing URL. The download button opens the configured URL in a new tab. Set the link only in `config.js` before publishing. There is no visitor-facing settings panel.
+Situs memakai `data-mapping="specific"` dan istilah tetap `Auriya System — Traktir Terminal`, sehingga semua pengunjung melihat thread global yang sama.
 
-## Preview locally
+### Anti-spam dan moderasi
 
-Open `index.html` directly in a browser. No build step or package installation is required. Some browser security settings can limit local-file behavior; static hosting is the most reliable preview method.
+- Pengunjung harus login/otorisasi GitHub untuk mengirim komentar lewat Giscus.
+- Komentar terikat ke akun GitHub, bukan alias anonim tanpa identitas.
+- Owner dapat memoderasi, menghapus, atau mengunci diskusi dari tab **Discussions** di GitHub.
+- Ini mengurangi spam anonim, tetapi **tidak menjamin 100% bebas spam**: akun GitHub yang disalahgunakan masih dapat mengirim komentar. Tanpa server/API milik sendiri, tidak ada rate-limit khusus per pengunjung yang bisa ditegakkan dengan aman oleh JavaScript statis.
+- Bila ada lonjakan spam, owner dapat mengunci diskusi atau menonaktifkan terminal dengan mengubah `communityEnabled: false` di `config.js`.
 
-## Telegram community link
+Catatan nominal adalah laporan mandiri. QRIS statis tidak memberi konfirmasi pembayaran otomatis. Jangan minta atau publikasikan data pribadi pengguna.
 
-Set `telegramUrl` in `config.js` to the official Auriya Telegram channel or group URL. The Telegram button remains disabled until a valid HTTP(S) URL is configured.
+## Upload dan rilis APK
+
+1. Upload APK ke folder `downloads/` di repository publik dan commit.
+2. Jalankan workflow melalui **repository privat owner** (petunjuk ada di paket `PRIVATE-OWNER-PANEL`).
+3. Masukkan path, misalnya `downloads/auriya.apk`. Workflow membaca nama dan ukuran APK, lalu mengubah metadata, link, dan waktu rilis di `config.js`.
+
+Jadwal hanya mengunci tombol di halaman web. Karena APK disimpan pada repository publik, orang yang mengetahui URL langsung masih dapat mengaksesnya sebelum waktu rilis. Pembatasan unduhan yang benar-benar server-side tidak mungkin dijamin oleh GitHub Pages statis.
+
+## QRIS
+
+Gambar QRIS XYROO STORE berasal dari file yang diberikan pemilik. QRIS statis memerlukan nominal dimasukkan manual oleh pembayar. Situs tidak memproses atau memverifikasi pembayaran.

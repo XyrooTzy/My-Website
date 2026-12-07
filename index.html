@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111c">
+  <meta name="theme-color" content="#f7f3e8">
   <meta name="description" content="Auriya System — an ecosystem built for precision, control, and a smoother Android experience.">
   <title>Auriya System — Control, Refined.</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -29,6 +29,7 @@
       <a href="#activation">Aktivasi</a>
       <a href="#about">Tentang</a>
       <a href="#telegram">Telegram</a>
+      <a href="#traktir">Traktir</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
@@ -125,7 +126,102 @@
     </section>
 
     <section class="download-section section-shell" id="download">
-      <div class="download-card glass-panel reveal"><div class="download-light"></div><div class="download-copy"><span class="section-kicker">YOUR NEXT STEP</span><h2>Make room for<br><span class="gradient-text">better control.</span></h2><p>Get the application and explore the Auriya experience on your Android device.</p><div class="download-meta"><span class="download-platform"><span>▣</span> ANDROID APPLICATION</span><span class="download-version" data-app-version>VERSION · 1.0.0</span></div><a class="button button-primary button-large download-button" id="downloadButton" href="#download">Get it application <span class="button-arrow">↓</span></a><small class="download-hint" id="downloadHint">The application download link is provided by Auriya System.</small></div><div class="download-art" aria-hidden="true"><div class="download-orbit"></div><div class="download-glass-tile"><span class="tile-a">A</span><span class="tile-label">AURIYA SYSTEM</span><span class="tile-reflect"></span></div><div class="download-mini-card"><span class="mini-pulse"></span><span>READY TO INSTALL</span></div></div></div>
+      <div class="download-card glass-panel reveal">
+        <div class="download-light"></div>
+        <div class="download-copy">
+          <span class="section-kicker">YOUR NEXT STEP / APK RELEASE</span>
+          <h2>Get the app.<br><span class="gradient-text">Own your setup.</span></h2>
+          <p>Informasi rilis ditampilkan sebelum kamu mengunduh, termasuk ukuran file dan jadwal ketersediaan.</p>
+          <div class="download-meta"><span class="download-platform"><span>▣</span> ANDROID APPLICATION</span><span class="download-version" data-app-version>VERSION · 1.0.0</span></div>
+          <div class="download-facts" aria-live="polite">
+            <div><small>UKURAN FILE</small><strong id="appSize">Belum diatur</strong></div>
+            <div><small>FORMAT</small><strong>APK · ANDROID</strong></div>
+            <div><small>NAMA FILE</small><strong id="appFileName">Menunggu rilis</strong></div>
+          </div>
+          <div class="release-state" id="releaseState" data-state="waiting">
+            <span class="release-indicator" aria-hidden="true"></span>
+            <div><strong id="releaseTitle">LINK BELUM TERSEDIA</strong><small id="releaseText">Informasi unduhan akan muncul di sini.</small></div>
+            <span class="release-countdown" id="releaseCountdown">—</span>
+          </div>
+          <a class="button button-primary button-large download-button is-disabled" id="downloadButton" href="#download" aria-disabled="true">Get it application <span class="button-arrow">↓</span></a>
+          <small class="download-hint" id="downloadHint">Download link belum dipublikasikan.</small>
+        </div>
+        <div class="download-art" aria-hidden="true"><div class="download-orbit"></div><div class="download-glass-tile"><span class="tile-a">A</span><span class="tile-label">AURIYA SYSTEM</span><span class="tile-reflect"></span></div><div class="download-mini-card"><span class="mini-pulse"></span><span>APK RELEASE</span></div></div>
+      </div>
+    </section>
+
+    <section class="section section-shell donate-section" id="traktir">
+      <div class="section-heading reveal"><div><span class="section-kicker">SUPPORT THE PROJECT</span><h2>Traktir sedikit,<br><span class="gradient-text">dukung terus.</span></h2></div><p>Dukunganmu membantu pengembangan dan pemeliharaan project ini. Pilih nominal lalu scan QRIS.</p></div>
+      <div class="donate-grid">
+        <article class="qris-card reveal">
+          <div class="qris-card-top"><span>QRIS PAYMENT</span><span class="qris-live">● ACCEPTED</span></div>
+          <img class="qris-image" src="assets/qris-xyroo-store.jpg" alt="Kode QRIS pembayaran XYROO STORE" loading="lazy">
+          <div class="qris-caption"><strong>XYROO STORE</strong><span>NMID · ID1025391459282</span></div>
+          <p class="qris-footnote">Scan kode QRIS ini melalui aplikasi bank atau e-wallet yang mendukung QRIS.</p>
+        </article>
+        <article class="donate-control reveal reveal-delay-1">
+          <span class="donate-step">01 / CHOOSE AMOUNT</span>
+          <h3>Mau traktir berapa?</h3>
+          <p>Pilih nominal cepat atau masukkan jumlah sendiri. Setelah itu, masukkan nominal yang sama di aplikasi pembayaran.</p>
+          <div class="donation-options" role="group" aria-label="Pilihan nominal traktir">
+            <button type="button" class="donation-option" data-amount="5000">Rp5.000</button>
+            <button type="button" class="donation-option is-selected" data-amount="10000" aria-pressed="true">Rp10.000</button>
+            <button type="button" class="donation-option" data-amount="20000">Rp20.000</button>
+            <button type="button" class="donation-option" data-amount="50000">Rp50.000</button>
+          </div>
+          <label class="custom-amount-label" for="customDonationAmount">Atau nominal lain (rupiah)</label>
+          <div class="custom-amount-wrap"><span>Rp</span><input id="customDonationAmount" type="number" inputmode="numeric" min="1000" max="10000000" step="1" placeholder="Contoh: 15000"></div>
+          <div class="donation-total"><small>NOMINAL YANG DIPILIH</small><strong id="selectedDonationAmount">Rp10.000</strong></div>
+          <button class="button button-primary button-large pay-donation-button" id="payDonation" type="button">Bayar <span aria-hidden="true">↗</span></button>
+          <small class="donation-feedback" id="donationFeedback" role="status" aria-live="polite">Tekan Bayar untuk membuka QRIS dan mengunduh gambarnya.</small>
+          <div class="donate-instructions"><span>02</span><p>Buka QRIS → scan atau pilih gambar dari galeri jika aplikasi mendukung → masukkan nominal yang sama → periksa nama merchant sebelum konfirmasi.</p></div>
+        </article>
+      </div>
+
+      <section class="support-terminal reveal" id="supportTerminal" aria-labelledby="supportTerminalTitle">
+        <div class="terminal-heading">
+          <div>
+            <span class="terminal-kicker">COMMUNITY SUPPORT / 02</span>
+            <h3 id="supportTerminalTitle">Traktir terminal<span>.</span></h3>
+            <p>Catatan dukungan global tersimpan di GitHub Discussions dan dapat dilihat semua pengunjung.</p>
+          </div>
+          <span class="terminal-status"><i></i> GLOBAL FEED</span>
+        </div>
+        <div class="terminal-grid community-terminal-grid">
+          <div class="community-terminal-info">
+            <span class="terminal-kicker">GLOBAL COMMUNITY LOG</span>
+            <h4>Leave a support note.</h4>
+            <p>Setelah membayar melalui QRIS, tulis nominal dan pesan dukungan di kolom diskusi. Nama akun GitHub akan ditampilkan oleh sistem komentar.</p>
+            <div class="terminal-security-note">
+              <strong>ANTI-SPAM LAYER</strong>
+              <span>Login GitHub wajib untuk mengirim catatan. Catatan terhubung ke akun GitHub sehingga owner dapat memeriksa dan memoderasi akun atau komentar yang mengganggu.</span>
+            </div>
+            <small class="terminal-disclaimer">Catatan nominal bersifat laporan mandiri (SELF-REPORTED), bukan bukti pembayaran terverifikasi. Jangan kirim data pribadi, nomor rekening, atau bukti yang memuat informasi sensitif.</small>
+          </div>
+          <div class="terminal-feed-wrap">
+            <div class="terminal-feed-top"><span>GLOBAL SUPPORT LOG</span><span>GITHUB DISCUSSIONS</span></div>
+            <div id="globalSupportFeed" class="global-support-feed" aria-live="polite">
+              <p class="terminal-empty">Terminal global belum dikonfigurasi. Owner perlu menghubungkan repository dan category ID melalui Giscus.</p>
+            </div>
+            <div class="terminal-footer"><span>STORAGE: GITHUB</span><span>AUTH: GITHUB LOGIN</span></div>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="payment-dialog" id="paymentDialog" aria-labelledby="paymentDialogTitle">
+        <div class="payment-dialog-top"><span>QRIS PAYMENT / CHECKOUT</span><button type="button" class="payment-close" id="closePaymentDialog" aria-label="Tutup">×</button></div>
+        <div class="payment-dialog-body">
+          <span class="donate-step">PAYMENT DETAILS</span>
+          <h3 id="paymentDialogTitle">Selesaikan traktirmu<span>.</span></h3>
+          <p>Scan QRIS di bawah menggunakan aplikasi bank atau e-wallet yang mendukung QRIS.</p>
+          <div class="payment-amount"><small>NOMINAL PEMBAYARAN</small><strong id="paymentDialogAmount">Rp10.000</strong></div>
+          <img class="payment-qris-image" src="assets/qris-xyroo-store.jpg" alt="QRIS XYROO STORE untuk pembayaran">
+          <div class="payment-merchant"><strong>XYROO STORE</strong><span>NMID · ID1025391459282</span></div>
+          <a class="button button-primary payment-download-image" href="assets/qris-xyroo-store.jpg" download="QRIS-XYROO-STORE.jpg">Download gambar QRIS <span aria-hidden="true">↓</span></a>
+          <small class="payment-note">QRIS ini bersifat statis. Masukkan nominal secara manual di aplikasi pembayaran dan pastikan nama merchant benar. Tombol ini tidak memproses atau memverifikasi transaksi.</small>
+          <button class="button payment-complete-button" id="openSupportTerminal" type="button">Sudah bayar — tulis catatan di terminal <span aria-hidden="true">↗</span></button>
+        </div>
+      </dialog>
     </section>
 
     <section class="section section-shell telegram-section" id="telegram">
@@ -153,7 +249,7 @@
   </main>
 
   <footer class="site-footer section-shell">
-    <div class="footer-top"><a class="brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong data-brand>Auriya System</strong><small>CONTROL, REFINED.</small></span></a><p>Designed around clarity.<br>Built for your everyday flow.</p><a class="back-top" href="#top">BACK TO TOP ↑</a></div>
+    <div class="footer-top"><a class="brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy"><strong data-brand>Auriya System</strong><small>CONTROL, REFINED.</small></span></a><p>Designed around clarity.<br>Built for your everyday flow.</p><div class="footer-links"><a class="back-top" href="#top">BACK TO TOP ↑</a></div></div>
     <div class="footer-bottom"><span>© <span id="year"></span> <span data-brand>Auriya System</span>. All rights reserved.</span><span>STATIC · NO BACKEND · NO TRACKING</span></div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
