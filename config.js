@@ -1,8 +1,4 @@
-/*
- * Auriya System public configuration.
- * This public config is updated by the private Owner Panel GitHub Actions workflow.
- * Keep the APK in the public path configured by downloadUrl.
- */
+/* Updated by private Auriya Owner Panel */
 window.AURIYA_CONFIG = {
   "brandName": "Auriya System",
   "eyebrow": "ANDROID EXPERIENCE · BUILT WITH PURPOSE",
@@ -11,12 +7,12 @@ window.AURIYA_CONFIG = {
   "heroDescription": "A neo-brutalist home for practical Android tools, clear releases, and community support.",
   "appName": "Auriya Touch",
   "appVersion": "1.0.0",
-  "appCaption": "A focused toolkit for your Android device.",
-  "appFileName": "",
-  "appSizeBytes": 0,
-  "downloadUrl": "",
-  "downloadAvailableAt": "",
-  "telegramUrl": "",
+  "appCaption": "Android application release",
+  "appFileName": "Auriya.apk",
+  "appSizeBytes": 16960599,
+  "downloadUrl": "./downloads/Auriya.apk",
+  "downloadAvailableAt": "2026-12-08T12:00:00+07:00",
+  "telegramUrl": "t.me/qiusiz",
   "supportUrl": "",
   "communityEnabled": true,
   "communityRepo": "OWNER/auriya-community",
