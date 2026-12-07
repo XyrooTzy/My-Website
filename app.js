@@ -275,43 +275,6 @@
     paymentDialog.addEventListener('click', event => {
       if (event.target === paymentDialog) closePaymentDialog();
     });
-    $('#openSupportTerminal').addEventListener('click', () => {
-      closePaymentDialog();
-      $('#supportTerminal').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    // Global terminal: one shared GitHub Discussion via Giscus.
-    // GitHub authentication is required to post. This is spam-resistant, not spam-proof.
-    const community = publicConfig;
-    const globalFeed = $('#globalSupportFeed');
-    const giscusReady = community.communityEnabled !== false &&
-      /^[-A-Za-z0-9_.]+\/[-A-Za-z0-9_.]+$/.test(String(community.communityRepo || '')) &&
-      community.communityRepoId && community.communityCategory && community.communityCategoryId &&
-      !String(community.communityRepoId).startsWith('REPLACE_') &&
-      !String(community.communityCategoryId).startsWith('REPLACE_');
-
-    if (globalFeed && giscusReady) {
-      globalFeed.replaceChildren();
-      const script = document.createElement('script');
-      script.src = 'https://giscus.app/client.js';
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      script.setAttribute('data-repo', community.communityRepo);
-      script.setAttribute('data-repo-id', community.communityRepoId);
-      script.setAttribute('data-category', community.communityCategory);
-      script.setAttribute('data-category-id', community.communityCategoryId);
-      script.setAttribute('data-mapping', 'specific');
-      script.setAttribute('data-term', 'Auriya System — Traktir Terminal');
-      script.setAttribute('data-strict', '1');
-      script.setAttribute('data-reactions-enabled', '0');
-      script.setAttribute('data-emit-metadata', '0');
-      script.setAttribute('data-input-position', 'top');
-      script.setAttribute('data-theme', 'dark');
-      script.setAttribute('data-lang', 'id');
-      globalFeed.append(script);
-    } else if (globalFeed && community.communityEnabled === false) {
-      globalFeed.textContent = 'Terminal sementara dinonaktifkan oleh owner.';
-    }
 
     renderDonationAmount();
     $('#year').textContent = new Date().getFullYear();
@@ -343,3 +306,4 @@
   initInteractions();
   initReveal();
 })();
+      
